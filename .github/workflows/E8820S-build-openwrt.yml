@@ -38,7 +38,7 @@ jobs:
   build:
     # FIX: ubuntu-20.04 已于 2025-04-15 退役，job 会一直等不到 runner，24h 后报
     # "The job has exceeded the maximum execution time while awaiting a runner"
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 360
 
     steps:
