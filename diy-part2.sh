@@ -246,27 +246,29 @@ cat > target/linux/ramips/dts/mt7621_zte_e8820s.dts <<'E8820S_DTS_EOF'
 	};
 };
 
-&switch0 {
-	ports {
-		port@0 {
-			status = "okay";
-			label = "lan1";
-		};
+&gsw {
+	port@0 {
+		compatible = "mediatek,mt753x-port";
+		status = "okay";
+		label = "lan1";
+	};
 
-		port@1 {
-			status = "okay";
-			label = "lan2";
-		};
+	port@1 {
+		compatible = "mediatek,mt753x-port";
+		status = "okay";
+		label = "lan2";
+	};
 
-		port@2 {
-			status = "okay";
-			label = "lan3";
-		};
+	port@2 {
+		compatible = "mediatek,mt753x-port";
+		status = "okay";
+		label = "lan3";
+	};
 
-		port@3 {
-			status = "okay";
-			label = "lan4";
-		};
+	port@3 {
+		compatible = "mediatek,mt753x-port";
+		status = "okay";
+		label = "lan4";
 	};
 };
 
