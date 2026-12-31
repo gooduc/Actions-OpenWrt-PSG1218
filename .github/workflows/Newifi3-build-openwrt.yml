@@ -38,7 +38,7 @@ jobs:
   build:
     # FIX: ubuntu-20.04 已于 2025-04-15 退役，job 会一直等不到 runner，24h 后报
     # "The job has exceeded the maximum execution time while awaiting a runner"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
 
     steps:
@@ -133,6 +133,8 @@ jobs:
       run: |
         cd openwrt/bin/targets/*/*
         rm -rf packages
+        # 仅分发可刷机的 squashfs 固件，避免误用 initramfs 镜像
+        rm -f *-initramfs-kernel.bin
         echo "FIRMWARE=$PWD" >> "$GITHUB_ENV"
         echo "status=success" >> "$GITHUB_OUTPUT"
 
