@@ -10,12 +10,6 @@
 # Description: OpenWrt DIY script part 1 (Before Update feeds)
 #
 
-# Uncomment a feed source
-#sed -i 's/^#\(.*helloworld\)/\1/' feeds.conf.default
-
-# Add a feed source
-#sed -i '$a src-git lienol https://github.com/Lienol/openwrt-package' feeds.conf.default
-
 # FIX: 统一 helloworld 源为 https://github.com/fw876/helloworld.git
 # 先清掉 feeds.conf.default 中重复或注释掉的 helloworld 行，只保留一条
 sed -i '/helloworld/d' feeds.conf.default
